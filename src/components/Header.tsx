@@ -19,21 +19,16 @@ export function Header() {
     <header
       className={`sticky top-0 z-50 transition-all duration-300 ${
         scrolled
-          ? "bg-white/90 backdrop-blur-xl shadow-sm border-b border-rust-100/50"
+          ? "bg-[#09090B]/90 backdrop-blur-xl border-b border-border"
           : "bg-transparent"
       }`}
     >
-      <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 lg:px-8">
+      <nav className="mx-auto flex max-w-[1200px] items-center justify-between px-6 py-4 lg:px-8">
         <div className="flex lg:flex-1">
           <Link href="/" className="group -m-1.5 p-1.5 flex items-center gap-2">
-            {/* Animated logo */}
-            <div className="relative">
-              <span className="font-display text-xl font-bold text-charcoal transition-colors group-hover:text-rust-600">
-                r<span className="text-rust-500 group-hover:text-rust-600">indexer</span>
-              </span>
-              {/* Playful underline on hover */}
-              <div className="absolute -bottom-1 left-0 h-0.5 w-0 bg-gradient-to-r from-rust-400 to-rust-600 transition-all duration-300 group-hover:w-full rounded-full" />
-            </div>
+            <span className="font-display text-xl font-bold text-white">
+              r<span className="text-accent">indexer</span>
+            </span>
           </Link>
         </div>
 
@@ -42,7 +37,7 @@ export function Header() {
           <button
             type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="relative -m-2.5 inline-flex items-center justify-center rounded-xl p-2.5 text-charcoal transition-colors hover:bg-rust-50"
+            className="relative -m-2.5 inline-flex items-center justify-center rounded-lg p-2.5 text-muted transition-colors hover:text-text"
           >
             <span className="sr-only">Open main menu</span>
             <div className="relative w-6 h-6">
@@ -76,11 +71,9 @@ export function Header() {
             <Link
               key={link.label}
               href={link.href}
-              className="relative px-4 py-2 text-sm font-medium text-gray-600 transition-colors hover:text-rust-600 group"
+              className="px-4 py-2 text-sm font-medium text-[#A1A1AA] transition-colors duration-150 hover:text-white"
             >
               {link.label}
-              {/* Animated dot indicator */}
-              <span className="absolute bottom-1 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-rust-500 scale-0 group-hover:scale-100 transition-transform duration-200" />
             </Link>
           ))}
         </div>
@@ -88,10 +81,10 @@ export function Header() {
         <div className="hidden lg:flex lg:flex-1 lg:justify-end lg:gap-x-3">
           <Link
             href="https://github.com/joshstevens19/rindexer"
-            className="group flex items-center gap-2 px-3 py-2 text-sm font-medium text-gray-600 transition-colors hover:text-rust-600"
+            className="group flex items-center gap-2 px-3 py-2 text-sm font-medium text-[#A1A1AA] transition-colors duration-150 hover:text-white"
           >
             <svg
-              className="h-5 w-5 transition-transform duration-300 group-hover:rotate-12"
+              className="h-5 w-5"
               fill="currentColor"
               viewBox="0 0 24 24"
             >
@@ -105,21 +98,9 @@ export function Header() {
           </Link>
           <Link
             href="https://rindexer.xyz/docs/introduction/installation"
-            className="magnetic-btn group relative overflow-hidden rounded-xl bg-gradient-to-r from-rust-500 to-rust-600 px-5 py-2.5 text-sm font-semibold text-white shadow-md shadow-rust-500/20 transition-all hover:shadow-lg hover:shadow-rust-500/30"
+            className="rounded-lg bg-accent px-5 py-2.5 text-sm font-semibold text-[#09090B] transition-colors duration-150 hover:bg-[#D97706]"
           >
-            <span className="relative z-10 flex items-center gap-1.5">
-              Get Started
-              <svg
-                className="w-4 h-4 transition-transform group-hover:translate-x-0.5"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-              >
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
-              </svg>
-            </span>
-            {/* Shimmer */}
-            <div className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-500 bg-gradient-to-r from-transparent via-white/20 to-transparent" />
+            Get Started
           </Link>
         </div>
       </nav>
@@ -130,27 +111,26 @@ export function Header() {
           mobileMenuOpen ? "max-h-96 opacity-100" : "max-h-0 opacity-0"
         }`}
       >
-        <div className="space-y-1 border-t border-rust-100 bg-white/95 backdrop-blur-xl px-6 py-4">
+        <div className="space-y-1 border-t border-border bg-surface/95 backdrop-blur-xl px-6 py-4">
           {[
             { href: "https://rindexer.xyz/docs/introduction/installation", label: "Documentation" },
             { href: "https://rindexer.xyz/docs/start-building/no-code", label: "Quick Start" },
             { href: "https://github.com/joshstevens19/rindexer/tree/master/examples", label: "Examples" },
             { href: "https://rindexer.xyz/docs/changelog", label: "Changelog" },
-          ].map((link, index) => (
+          ].map((link) => (
             <Link
               key={link.label}
               href={link.href}
-              className="block rounded-xl px-4 py-3 text-base font-medium text-gray-600 transition-all hover:bg-rust-50 hover:text-rust-600 hover:translate-x-1"
+              className="block rounded-lg px-4 py-3 text-base font-medium text-muted transition-colors hover:bg-surface-raised hover:text-text"
               onClick={() => setMobileMenuOpen(false)}
-              style={{ animationDelay: `${index * 50}ms` }}
             >
               {link.label}
             </Link>
           ))}
-          <div className="mt-4 flex flex-col gap-3 border-t border-rust-100 pt-4">
+          <div className="mt-4 flex flex-col gap-3 border-t border-border pt-4">
             <Link
               href="https://github.com/joshstevens19/rindexer"
-              className="flex items-center gap-2 rounded-xl px-4 py-3 text-base font-medium text-gray-600 transition-all hover:bg-rust-50 hover:text-rust-600"
+              className="flex items-center gap-2 rounded-lg px-4 py-3 text-base font-medium text-muted transition-colors hover:bg-surface-raised hover:text-text"
               onClick={() => setMobileMenuOpen(false)}
             >
               <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
@@ -164,7 +144,7 @@ export function Header() {
             </Link>
             <Link
               href="https://rindexer.xyz/docs/introduction/installation"
-              className="rounded-xl bg-gradient-to-r from-rust-500 to-rust-600 px-4 py-3 text-center text-base font-semibold text-white shadow-md transition-all hover:shadow-lg active:scale-[0.98]"
+              className="rounded-lg bg-accent px-4 py-3 text-center text-base font-semibold text-[#09090B] transition-colors hover:bg-[#D97706]"
               onClick={() => setMobileMenuOpen(false)}
             >
               Get Started

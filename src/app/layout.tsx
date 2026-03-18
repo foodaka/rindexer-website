@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { GeistSans } from "geist/font/sans";
+import { GeistMono } from "geist/font/mono";
 import "./globals.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
@@ -72,7 +74,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable}`}>
       <head>
         <link rel="icon" href="/favicon.png" type="image/png" />
         <script
@@ -106,7 +108,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="bg-cream font-sans text-gray-900 antialiased">
+      <body className="bg-background font-sans text-text antialiased">
         <Header />
         <main>{children}</main>
         <Footer />

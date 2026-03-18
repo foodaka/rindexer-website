@@ -9,31 +9,31 @@ import {
 } from "remotion";
 import React from "react";
 
-// Color palette
+// Updated color palette to match DESIGN.md
 const colors = {
-  rust500: "#f97316",
-  rust600: "#ea580c",
-  rust400: "#fb923c",
-  amber400: "#ffc107",
-  charcoal: "#1a1a2e",
-  midnight: "#0f0f1a",
-  cream: "#fffbf5",
-  white: "#ffffff",
+  accent: "#F59E0B",
+  accentDark: "#D97706",
+  accentLight: "#FBBF24",
+  background: "#09090B",
+  surface: "#18181B",
+  border: "#27272A",
+  text: "#FAFAFA",
+  muted: "#A1A1AA",
+  dimmed: "#71717A",
 };
 
 // Animated background with floating particles
-const AnimatedBackground: React.FC<{ dark?: boolean }> = ({ dark = true }) => {
+const AnimatedBackground: React.FC = () => {
   const frame = useCurrentFrame();
-  const bgColor = dark ? colors.midnight : colors.cream;
 
   return (
-    <AbsoluteFill style={{ backgroundColor: bgColor }}>
-      {/* Grid pattern */}
+    <AbsoluteFill style={{ backgroundColor: colors.background }}>
+      {/* Subtle grid pattern */}
       <div
         style={{
           position: "absolute",
           inset: 0,
-          backgroundImage: `linear-gradient(${dark ? "rgba(249,115,22,0.03)" : "rgba(249,115,22,0.05)"} 1px, transparent 1px), linear-gradient(90deg, ${dark ? "rgba(249,115,22,0.03)" : "rgba(249,115,22,0.05)"} 1px, transparent 1px)`,
+          backgroundImage: `linear-gradient(rgba(245,158,11,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(245,158,11,0.03) 1px, transparent 1px)`,
           backgroundSize: "40px 40px",
         }}
       />
@@ -62,7 +62,7 @@ const AnimatedBackground: React.FC<{ dark?: boolean }> = ({ dark = true }) => {
               width: 200 + i * 50,
               height: 200 + i * 50,
               borderRadius: "50%",
-              background: `radial-gradient(circle, ${i % 2 === 0 ? colors.rust500 : colors.amber400}20, transparent)`,
+              background: `radial-gradient(circle, ${colors.accent}20, transparent)`,
               filter: "blur(60px)",
             }}
           />
@@ -99,14 +99,14 @@ const Logo: React.FC = () => {
     >
       <span
         style={{
-          fontFamily: "Sora, sans-serif",
+          fontFamily: "Satoshi, sans-serif",
           fontSize: 72,
-          fontWeight: 800,
-          color: colors.white,
+          fontWeight: 900,
+          color: colors.text,
         }}
       >
         r
-        <span style={{ color: colors.rust500 }}>indexer</span>
+        <span style={{ color: colors.accent }}>indexer</span>
       </span>
     </div>
   );
@@ -141,9 +141,9 @@ const Tagline: React.FC<{ text: string; startFrame?: number }> = ({
     >
       <span
         style={{
-          fontFamily: "DM Sans, sans-serif",
+          fontFamily: "system-ui, sans-serif",
           fontSize: 28,
-          color: colors.rust400,
+          color: colors.accent,
           letterSpacing: "0.05em",
         }}
       >
@@ -189,9 +189,9 @@ const FeatureCard: React.FC<{
         flexDirection: "column",
         alignItems: "center",
         padding: 30,
-        background: `linear-gradient(135deg, ${colors.charcoal}, ${colors.midnight})`,
-        borderRadius: 20,
-        border: `2px solid ${colors.rust500}30`,
+        background: colors.surface,
+        borderRadius: 12,
+        border: `1px solid ${colors.border}`,
         width: 300,
         opacity,
         transform: `scale(${scale}) translateX(${translateX}px)`,
@@ -207,10 +207,10 @@ const FeatureCard: React.FC<{
       </div>
       <h3
         style={{
-          fontFamily: "Sora, sans-serif",
+          fontFamily: "Satoshi, sans-serif",
           fontSize: 22,
           fontWeight: 700,
-          color: colors.white,
+          color: colors.text,
           marginBottom: 8,
           textAlign: "center",
         }}
@@ -219,9 +219,9 @@ const FeatureCard: React.FC<{
       </h3>
       <p
         style={{
-          fontFamily: "DM Sans, sans-serif",
+          fontFamily: "system-ui, sans-serif",
           fontSize: 14,
-          color: "#9ca3af",
+          color: colors.muted,
           textAlign: "center",
           lineHeight: 1.5,
         }}
@@ -240,15 +240,15 @@ const CodeSnippet: React.FC<{ startFrame: number }> = ({ startFrame }) => {
   if (localFrame < 0) return null;
 
   const lines = [
-    { text: "name: MyIndexer", color: colors.rust400 },
-    { text: "project_type: no-code", color: colors.amber400 },
-    { text: "", color: colors.white },
-    { text: "networks:", color: colors.rust400 },
-    { text: "  - name: ethereum", color: colors.white },
-    { text: "    chain_id: 1", color: colors.amber400 },
-    { text: "", color: colors.white },
-    { text: "contracts:", color: colors.rust400 },
-    { text: "  - name: USDC", color: colors.white },
+    { text: "name: MyIndexer", color: colors.accentLight },
+    { text: "project_type: no-code", color: colors.accent },
+    { text: "", color: colors.text },
+    { text: "networks:", color: colors.accentLight },
+    { text: "  - name: ethereum", color: colors.text },
+    { text: "    chain_id: 1", color: colors.accent },
+    { text: "", color: colors.text },
+    { text: "contracts:", color: colors.accentLight },
+    { text: "  - name: USDC", color: colors.text },
   ];
 
   const opacity = interpolate(localFrame, [0, 15], [0, 1], {
@@ -265,11 +265,10 @@ const CodeSnippet: React.FC<{ startFrame: number }> = ({ startFrame }) => {
       style={{
         opacity,
         transform: `scale(${scale})`,
-        background: colors.midnight,
-        borderRadius: 16,
+        background: colors.surface,
+        borderRadius: 12,
         padding: 24,
-        border: `2px solid ${colors.rust500}40`,
-        boxShadow: `0 20px 60px -15px ${colors.rust500}30`,
+        border: `1px solid ${colors.border}`,
         minWidth: 400,
       }}
     >
@@ -278,7 +277,7 @@ const CodeSnippet: React.FC<{ startFrame: number }> = ({ startFrame }) => {
         <div style={{ width: 12, height: 12, borderRadius: "50%", background: "#ffbd2e" }} />
         <div style={{ width: 12, height: 12, borderRadius: "50%", background: "#27c93f" }} />
       </div>
-      <div style={{ fontFamily: "JetBrains Mono, monospace", fontSize: 14 }}>
+      <div style={{ fontFamily: "monospace", fontSize: 14 }}>
         {lines.map((line, i) => {
           const lineProgress = interpolate(
             localFrame,
@@ -340,21 +339,19 @@ const StatsCounter: React.FC<{
     >
       <span
         style={{
-          fontFamily: "Sora, sans-serif",
+          fontFamily: "Satoshi, sans-serif",
           fontSize: 48,
-          fontWeight: 800,
-          background: `linear-gradient(135deg, ${colors.rust500}, ${colors.amber400})`,
-          WebkitBackgroundClip: "text",
-          WebkitTextFillColor: "transparent",
+          fontWeight: 900,
+          color: colors.accent,
         }}
       >
         {value}
       </span>
       <span
         style={{
-          fontFamily: "DM Sans, sans-serif",
+          fontFamily: "system-ui, sans-serif",
           fontSize: 16,
-          color: "#9ca3af",
+          color: colors.muted,
           marginTop: 4,
         }}
       >
@@ -364,7 +361,7 @@ const StatsCounter: React.FC<{
   );
 };
 
-// Main title with gradient
+// Main title with accent color
 const MainTitle: React.FC<{ startFrame: number }> = ({ startFrame }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -392,10 +389,10 @@ const MainTitle: React.FC<{ startFrame: number }> = ({ startFrame }) => {
     >
       <h1
         style={{
-          fontFamily: "Sora, sans-serif",
+          fontFamily: "Satoshi, sans-serif",
           fontSize: 64,
-          fontWeight: 800,
-          color: colors.white,
+          fontWeight: 900,
+          color: colors.text,
           lineHeight: 1.1,
           margin: 0,
         }}
@@ -404,12 +401,10 @@ const MainTitle: React.FC<{ startFrame: number }> = ({ startFrame }) => {
       </h1>
       <h1
         style={{
-          fontFamily: "Sora, sans-serif",
+          fontFamily: "Satoshi, sans-serif",
           fontSize: 64,
-          fontWeight: 800,
-          background: `linear-gradient(135deg, ${colors.rust500}, ${colors.amber400})`,
-          WebkitBackgroundClip: "text",
-          WebkitTextFillColor: "transparent",
+          fontWeight: 900,
+          color: colors.accent,
           lineHeight: 1.1,
           margin: 0,
         }}
@@ -434,12 +429,6 @@ const CTAButton: React.FC<{ startFrame: number }> = ({ startFrame }) => {
     config: { damping: 10, stiffness: 100 },
   });
 
-  const pulse = interpolate(
-    Math.sin((frame - startFrame) / 10),
-    [-1, 1],
-    [1, 1.05]
-  );
-
   return (
     <div
       style={{
@@ -452,18 +441,16 @@ const CTAButton: React.FC<{ startFrame: number }> = ({ startFrame }) => {
       <div
         style={{
           padding: "16px 40px",
-          background: `linear-gradient(135deg, ${colors.rust500}, ${colors.rust600})`,
+          background: colors.accent,
           borderRadius: 12,
-          transform: `scale(${pulse})`,
-          boxShadow: `0 10px 30px -10px ${colors.rust500}80`,
         }}
       >
         <span
           style={{
-            fontFamily: "DM Sans, sans-serif",
+            fontFamily: "system-ui, sans-serif",
             fontSize: 20,
             fontWeight: 600,
-            color: colors.white,
+            color: colors.background,
           }}
         >
           Get Started Free
@@ -610,10 +597,10 @@ const CodeScene: React.FC = () => {
       <AnimatedBackground />
       <div
         style={{
-          fontFamily: "Sora, sans-serif",
+          fontFamily: "Satoshi, sans-serif",
           fontSize: 36,
           fontWeight: 700,
-          color: colors.white,
+          color: colors.text,
           textAlign: "center",
         }}
       >
@@ -644,10 +631,10 @@ const StatsScene: React.FC = () => {
       <AnimatedBackground />
       <div
         style={{
-          fontFamily: "Sora, sans-serif",
+          fontFamily: "Satoshi, sans-serif",
           fontSize: 36,
           fontWeight: 700,
-          color: colors.white,
+          color: colors.text,
         }}
       >
         Trusted by developers worldwide
@@ -681,10 +668,10 @@ const OutroScene: React.FC = () => {
       <Logo />
       <div
         style={{
-          fontFamily: "Sora, sans-serif",
+          fontFamily: "Satoshi, sans-serif",
           fontSize: 42,
           fontWeight: 700,
-          color: colors.white,
+          color: colors.text,
           textAlign: "center",
         }}
       >
@@ -693,9 +680,9 @@ const OutroScene: React.FC = () => {
       <CTAButton startFrame={20} />
       <div
         style={{
-          fontFamily: "DM Sans, sans-serif",
+          fontFamily: "system-ui, sans-serif",
           fontSize: 18,
-          color: "#9ca3af",
+          color: colors.muted,
           marginTop: 20,
         }}
       >
@@ -708,7 +695,7 @@ const OutroScene: React.FC = () => {
 // Main composition
 export const RindexerPromo: React.FC = () => {
   return (
-    <AbsoluteFill style={{ backgroundColor: colors.midnight }}>
+    <AbsoluteFill style={{ backgroundColor: colors.background }}>
       <Sequence from={0} durationInFrames={60}>
         <IntroScene />
       </Sequence>
